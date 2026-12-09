@@ -13,6 +13,15 @@ The glyph is the only status. There is no counter, no panel, no badge and no toa
 indicator would be a second source of truth for the same fact. When the last press left something for
 a person to look at, the one-sentence tooltip says so and the button still offers the same glyph.
 
+## 装
+
+```sh
+dsh plugin --profile desktop add dsh-pause-resume   # 桌面版
+dsh plugin --profile web add dsh-pause-resume       # dsh web
+```
+
+装完在插件列表里能看到它，之后更新走面板按钮。
+
 ## What it restores
 
 | Work | Pause | Restore |
