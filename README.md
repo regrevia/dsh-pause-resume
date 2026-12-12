@@ -340,6 +340,16 @@ All state lives under `$DSH_HOME/pause-resume/`:
 Every write is a unique temp file, `fsync`, `rename`, then a directory `fsync`. State is never inside
 the package.
 
+## More from the same author
+
+Other DSH plugins published here, each with its install line: <https://regrevia.com/plugins/>
+
+If what you want is the whole seeing-and-acting set at once, one install brings four of them (`envoy-dsh`, `oxrail-dsh`, `dsh-unlag`, `dsh-inner-browser-use`):
+
+```bash
+dsh plugin --profile desktop add dsh-regrevia
+```
+
 ## Development
 
 ```bash
