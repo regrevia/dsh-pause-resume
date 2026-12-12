@@ -27,7 +27,8 @@ window.__ModuleLoader__.load({
         expiredHours: '{n} 小时前中断的工作已归档，不再恢复', // ui-copy-ignore
         pausing: '正在收尾', // ui-copy-ignore
         receipt: '已暂停，继续信息已保存。', // ui-copy-ignore
-        tooLarge: '这些会话太大，自动恢复会占满内存，请自己打开', // ui-copy-ignore
+        tooLarge: '会话太大，自动恢复会占满内存，自己打开', // ui-copy-ignore
+        heapBlocked: '内存不足，腾出空间后自动继续', // ui-copy-ignore
       },
       en: { // ui-copy-ignore
         pause: 'Pause', // ui-copy-ignore
@@ -47,6 +48,7 @@ window.__ModuleLoader__.load({
         pausing: 'Wrapping up', // ui-copy-ignore
         receipt: 'Paused. What to continue is saved.', // ui-copy-ignore
         tooLarge: 'Too large to restore automatically; open it yourself', // ui-copy-ignore
+        heapBlocked: 'Not enough memory; it continues once room frees up', // ui-copy-ignore
       },
     }
     /** Until the dictionary is registered, or on a page that offers no locale service. */
@@ -239,6 +241,10 @@ window.__ModuleLoader__.load({
       const held = Array.isArray(state.scheduling?.deferred) ? state.scheduling.deferred.length : 0
       const advice = state.scheduling?.restartRecommended
       if (held > 0 && advice !== null && advice !== undefined && typeof advice.at === 'string') return t('restartHeld')
+      // A press the heap refused is not a failed press: nothing was lost, and the work comes back by
+      // itself once there is room. The generic sentence would ask the person to try again, which is
+      // the one thing that cannot work while the same heap is still there.
+      if (state.error === 'restore-blocked-heap') return t('heapBlocked')
       if (state.error === 'restore-partial') return focus === '' ? t('partial') : `${t('partial')}: ${focus}`
       if (state.error !== null && state.error !== undefined) return focus === '' ? t('error') : `${t('error')}: ${focus}`
       // The one consequence the person has to act on: this process has already mounted everything it

@@ -1,3 +1,8 @@
 - insert:
     - id: dsh-pause-resume
       name: 'dsh-pause-resume'
+      config:
+        # A restore opens one turn at a time and widens only after whole rounds finish with nothing
+        # held back. Without this a 54-row press mounts the heap ceiling's worth of turns back to
+        # back, which is how the host died on 2026-11-03.
+        restoreProgressive: true

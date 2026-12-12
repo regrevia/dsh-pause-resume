@@ -122,7 +122,7 @@ test('a second large transcript is not mounted while the first one is still work
   }
   const engine = createEngine({
     store: fakeStore({ plan: planOf([{ sessionId: 'h1' }, { sessionId: 'h2' }]) }),
-    probe, bootId: 'b1', now: () => 1, restoreSettleMs: 2000, log: () => {},
+    probe, bootId: 'b1', now: () => 1, restoreSettleMs: 2000, restoreHeavyMB: 8, log: () => {},
   })
   const running = engine.resume()
   // h1 is restored, then the second heavy row waits on it. Close the turn and the wait ends.
@@ -457,7 +457,7 @@ test('a round held back by its own pacing comes back for the rest without anothe
   // No blanket verdict: the probe reports an open turn only for a session it actually restored, which
   // is what a live continuation looks like. A never-touched row must be mounted, not adopted.
   const probe = pacingProbe({ weights: { d1: 40 * MB, d2: 40 * MB, d3: 40 * MB } })
-  const engine = createEngine({ store, probe, bootId: 'b-drain', restoreSettleMs: 120, restoreConcurrency: 1, log: () => {} })
+  const engine = createEngine({ store, probe, bootId: 'b-drain', restoreSettleMs: 120, restoreConcurrency: 1, restoreHeavyMB: 8, log: () => {} })
   const first = await engine.resume()
   assert.equal(first.status, 'partial')
   assert.deepEqual(
@@ -490,7 +490,7 @@ test('a pause stops the queued restore round instead of mounting one more sessio
     { sessionId: 'p2', lastTurn: 10 },
   ]), source: 'pause' } })
   const probe = pacingProbe({ weights: { p1: 40 * MB, p2: 40 * MB } })
-  const engine = createEngine({ store, probe, bootId: 'b-pause-drain', restoreSettleMs: 400, restoreConcurrency: 1, log: () => {} })
+  const engine = createEngine({ store, probe, bootId: 'b-pause-drain', restoreSettleMs: 400, restoreConcurrency: 1, restoreHeavyMB: 8, log: () => {} })
   const first = await engine.resume()
   assert.equal(first.status, 'partial')
   assert.deepEqual(probe.calls.filter(([kind]) => kind === 'session').map(([, id]) => id), ['p1'])
@@ -511,7 +511,7 @@ test('the drain allowance stops a queue that keeps restoring nothing', async () 
     { sessionId: 'q2', lastTurn: 10 },
   ]), source: 'pause' } })
   const probe = pacingProbe({ weights: { q1: 40 * MB, q2: 40 * MB } })
-  const engine = createEngine({ store, probe, bootId: 'b-drain-cap', restoreSettleMs: 80, restoreConcurrency: 1, maxRestoreAttempts: 0, log: (message) => lines.push(String(message)) })
+  const engine = createEngine({ store, probe, bootId: 'b-drain-cap', restoreSettleMs: 80, restoreConcurrency: 1, restoreHeavyMB: 8, maxRestoreAttempts: 0, log: (message) => lines.push(String(message)) })
   const first = await engine.resume()
   assert.equal(first.status, 'partial')
   await new Promise((resolve) => setTimeout(resolve, 500))
